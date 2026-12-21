@@ -8,8 +8,11 @@ CREATE TABLE IF NOT EXISTS candidats(id INTEGER PRIMARY KEY,user_id INTEGER,nom 
 CREATE TABLE IF NOT EXISTS offres(id INTEGER PRIMARY KEY,user_id INTEGER,entreprise TEXT,secteur TEXT,poste TEXT,ville TEXT,salaire INTEGER);
 CREATE TABLE IF NOT EXISTS commandes(id INTEGER PRIMARY KEY,user_id INTEGER,service TEXT,ville TEXT,date TEXT,montant INTEGER,statut INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS missions(id INTEGER PRIMARY KEY,candidat_id INTEGER,type TEXT,debut TEXT,jours INTEGER DEFAULT 0);`);
-if(ADMIN_EMAIL&&ADMIN_PASSWORD&&!db.prepare("SELECT 1 FROM users WHERE email=?").get(ADMIN_EMAIL))
- db.prepare("INSERT INTO users(email,hash,role,nom) VALUES(?,?,?,?)").run(ADMIN_EMAIL,bcrypt.hashSync(ADMIN_PASSWORD,10),"admin","Administrateur");
+const AE=String(ADMIN_EMAIL||"").trim().toLowerCase(),AP=String(ADMIN_PASSWORD||"").trim();
+if(AE&&AP){const h=bcrypt.hashSync(AP,10),u=db.prepare("SELECT id FROM users WHERE email=?").get(AE);
+ if(u)db.prepare("UPDATE users SET hash=?,role='admin' WHERE id=?").run(h,u.id);
+ else db.prepare("INSERT INTO users(email,hash,role,nom) VALUES(?,?,?,?)").run(AE,h,"admin","Administrateur");
+ console.log("Compte administrateur prêt :",AE)}else console.log("ADMIN_EMAIL ou ADMIN_PASSWORD manquant");
 const app=express();app.set("trust proxy",1);
 app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:"50kb"}));
 app.use("/api/login",rate({windowMs:15*60*1000,max:20}));app.use("/api/register",rate({windowMs:60*60*1000,max:20}));
