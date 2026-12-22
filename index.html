@@ -547,6 +547,42 @@
       </div>
     </div>
   </footer>
-
+<div id="smp" style="position:fixed;right:16px;bottom:90px;z-index:9999;font-family:sans-serif;text-align:right">
+  <div id="smp-box" style="display:none;width:270px;background:#fff;color:#222;border-radius:12px;box-shadow:0 4px 20px #0004;padding:12px;margin-bottom:8px;text-align:left">
+    <p id="smp-txt" style="margin:0 0 8px">Bonjour ! Que cherchez-vous ?</p>
+    <div id="smp-btns"></div>
+    <a id="smp-wa" target="_blank" style="display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:8px;margin-top:8px">Continuer sur WhatsApp</a>
+  </div>
+  <button id="smp-open" style="background:#111;color:#fff;border:0;border-radius:30px;padding:12px 18px">💬 Aide</button>
+</div>
+<script>
+(function () {
+  var q = [
+    ["Commission employeur", "La commission pour les employeurs est de 500 dh."],
+    ["Femme de ménage", "Indiquez-nous votre quartier et vos horaires sur WhatsApp."],
+    ["Nounou", "Indiquez-nous l'âge des enfants et vos horaires sur WhatsApp."],
+    ["Cuisinière", "Indiquez-nous le lieu et vos horaires sur WhatsApp."],
+    ["Je cherche un travail", "Contactez-nous sur WhatsApp avec votre nom, votre ville et votre métier."]
+  ];
+  var el = function (id) { return document.getElementById(id); };
+  var link = document.querySelector('a[href*="wa.me/"]');
+  var base = link ? link.href.split("?")[0] : "";
+  function wa(sujet) {
+    el("smp-wa").href = base + "?text=" + encodeURIComponent("Bonjour, ma demande : " + sujet);
+  }
+  wa("renseignements");
+  q.forEach(function (item) {
+    var b = document.createElement("button");
+    b.textContent = item[0];
+    b.style.cssText = "display:block;width:100%;margin:4px 0;padding:8px;border:1px solid #ccc;border-radius:8px;background:#f7f7f7;color:#222";
+    b.onclick = function () { el("smp-txt").textContent = item[1]; wa(item[0]); };
+    el("smp-btns").appendChild(b);
+  });
+  el("smp-open").onclick = function () {
+    var s = el("smp-box").style;
+    s.display = s.display === "none" ? "block" : "none";
+  };
+})();
+</script>
 </body>
 </html>
