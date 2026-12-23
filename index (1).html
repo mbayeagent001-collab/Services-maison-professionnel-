@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Maison Professionnel — Recrutement de confiance au Maroc</title>
+  <meta name="description" content="Votre partenaire de confiance pour le recrutement au Maroc. Personnel de maison, intérim, entreprises, formations." />
+  <meta name="claude:search" content="Site vitrine de Service Maison Professionnel, agence de recrutement au Maroc. Présente les services (personnel de maison, intérim, entreprises, formations), le processus, des témoignages, les tarifs et un contact. Design noir et or, en français, arabe et anglais.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#f4d03f',
+              500: '#d4af37',
+              700: '#b8941f',
+              900: '#7a6214',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Alpine.js pour interactivité -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    [dir="rtl"] { font-family: 'Cairo', sans-serif; }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+    }
+    .animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-gold { animation: pulse-gold 2s infinite; }
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-300 { animation-delay: 0.3s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #f4d03f 0%, #d4af37 50%, #b8941f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold glow button */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Grid background */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Card hover */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white antialiased" x-data="{ lang: 'fr', mobileMenu: false }" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/5">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-gold-500/30">
+          S
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-white font-bold text-lg leading-none">Service Maison</div>
+          <div class="text-gold-500 text-xs font-medium">PROFESSIONNEL</div>
+        </div>
+      </a>
+
+      <!-- Desktop menu -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#services" class="text-neutral-300 hover:text-gold-500 transition text-sm font-medium">Services</a>
+        <a href="#process" class="text-neutral-300 hover:text-gold-500 transition text-sm font-medium">Processus</a>
+        <a href="#testimonials" class="text-neutral-300 hover:text-gold-500 transition text-sm font-medium">Témoignages</a>
+        <a href="#pricing" class="text-neutral-300 hover:text-gold-500 transition text-sm font-medium">Tarifs</a>
+        <a href="#contact" class="text-neutral-300 hover:text-gold-500 transition text-sm font-medium">Contact</a>
+      </div>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <!-- Language selector -->
+        <div class="hidden sm:flex items-center gap-1 bg-white/5 border border-white/10 rounded-lg p-1">
+          <button @click="lang='fr'" :class="lang==='fr' ? 'bg-gold-500 text-black' : 'text-neutral-400'" class="px-3 py-1 rounded-md text-xs font-semibold transition">FR</button>
+          <button @click="lang='ar'" :class="lang==='ar' ? 'bg-gold-500 text-black' : 'text-neutral-400'" class="px-3 py-1 rounded-md text-xs font-semibold transition">AR</button>
+          <button @click="lang='en'" :class="lang==='en' ? 'bg-gold-500 text-black' : 'text-neutral-400'" class="px-3 py-1 rounded-md text-xs font-semibold transition">EN</button>
+        </div>
+
+        <a href="/app.html" class="hidden md:inline-flex text-sm font-medium text-neutral-300 hover:text-white transition">Connexion</a>
+        <a href="/app.html" class="btn-gold px-5 py-2.5 rounded-xl text-black font-semibold text-sm">Commencer</a>
+
+        <!-- Mobile menu button -->
+        <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div x-show="mobileMenu" x-transition class="lg:hidden bg-black border-t border-white/5">
+      <div class="container mx-auto px-6 py-4 flex flex-col gap-4">
+        <a href="#services" class="text-neutral-300 hover:text-gold-500 transition">Services</a>
+        <a href="#process" class="text-neutral-300 hover:text-gold-500 transition">Processus</a>
+        <a href="#testimonials" class="text-neutral-300 hover:text-gold-500 transition">Témoignages</a>
+        <a href="#pricing" class="text-neutral-300 hover:text-gold-500 transition">Tarifs</a>
+        <a href="#contact" class="text-neutral-300 hover:text-gold-500 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+    <!-- Backgrounds -->
+    <div class="absolute inset-0 bg-gradient-to-br from-black via-neutral-950 to-black"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.15),transparent_50%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(212,175,55,0.08),transparent_50%)]"></div>
+    <div class="absolute inset-0 grid-bg"></div>
+
+    <div class="relative container mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left content -->
+      <div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/30 bg-gold-500/5 mb-8 animate-fade-up">
+          <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+          <span class="text-sm text-gold-500 font-medium">N°1 du recrutement au Maroc</span>
+        </div>
+
+        <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6 animate-fade-up delay-100">
+          <span class="text-white">Recrutement</span><br/>
+          <span class="gradient-text">Premium & Fiable</span>
+        </h1>
+
+        <p class="text-xl text-neutral-400 mb-10 max-w-xl leading-relaxed animate-fade-up delay-200">
+          Votre partenaire de confiance pour le recrutement au Maroc. Personnel de maison, intérim, entreprises et formations — tout en une seule plateforme.
+        </p>
+
+        <div class="flex flex-wrap gap-4 animate-fade-up delay-300">
+          <a href="/app.html" class="btn-gold px-8 py-4 rounded-xl text-black font-semibold inline-flex items-center gap-2">
+            Trouver un candidat
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#services" class="px-8 py-4 rounded-xl border border-gold-500/50 text-white hover:bg-gold-500/10 transition font-semibold inline-flex items-center gap-2">
+            Découvrir nos services
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 mt-16 pt-8 border-t border-white/10 animate-fade-up delay-400">
+          <div>
+            <div class="text-3xl font-bold text-white">15K+</div>
+            <div class="text-sm text-neutral-500 mt-1">Candidats vérifiés</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">500+</div>
+            <div class="text-sm text-neutral-500 mt-1">Entreprises partenaires</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">98%</div>
+            <div class="text-sm text-neutral-500 mt-1">Satisfaction client</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual card -->
+      <div class="relative hidden lg:block">
+        <div class="relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-gold-500/20 to-transparent rounded-3xl blur-3xl"></div>
+          <div class="relative bg-gradient-to-br from-neutral-900 to-black border border-gold-500/20 rounded-3xl p-8 shadow-2xl animate-float">
+            <!-- Header card -->
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-xl">S</div>
+                <div>
+                  <div class="text-white font-semibold">Service Maison Pro</div>
+                  <div class="text-xs text-neutral-500">Casablanca, Maroc</div>
+                </div>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-medium">● En ligne</div>
+            </div>
+
+            <!-- Profiles -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">F</div>
+                <div class="flex-1">
+                  <div class="text-white font-medium">Fatima Z.</div>
+                  <div class="text-sm text-neutral-400">Nounou expérimentée</div>
+                </div>
+                <div class="text-xs text-gold-500 font-semibold">8 ans</div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">K</div>
+                <div class="flex-1">
+                  <div class="text-white font-medium">Karim B.</div>
+                  <div class="text-sm text-neutral-400">Chauffeur professionnel</div>
+                </div>
+                <div class="text-xs text-gold-500 font-semibold">12 ans</div>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-gold-500/50 transition">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">A</div>
+                <div class="flex-1">
+                  <div class="text-white font-medium">Amina L.</div>
+                  <div class="text-sm text-neutral-400">Cuisinière traditionnelle</div>
+                </div>
+                <div class="text-xs text-gold-500 font-semibold">15 ans</div>
+              </div>
+            </div>
+
+            <!-- CTA card -->
+            <button class="w-full mt-6 btn-gold py-3 rounded-xl text-black font-semibold">
+              Voir tous les profils →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUSTED BY ============ -->
+  <section class="relative py-16 border-y border-white/5">
+    <div class="container mx-auto px-6">
+      <p class="text-center text-sm text-neutral-500 mb-8 uppercase tracking-widest">Ils nous font confiance</p>
+      <div class="flex flex-wrap justify-center items-center gap-12 opacity-60">
+        <div class="text-2xl font-bold text-neutral-400">MARJANE</div>
+        <div class="text-2xl font-bold text-neutral-400">OCP Group</div>
+        <div class="text-2xl font-bold text-neutral-400">Attijariwafa</div>
+        <div class="text-2xl font-bold text-neutral-400">Marjane</div>
+        <div class="text-2xl font-bold text-neutral-400">Inwi</div>
+        <div class="text-2xl font-bold text-neutral-400">Label'Vie</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="relative py-24">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-block px-4 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-500 text-sm font-medium mb-4">Nos Services</div>
+        <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+          Une solution <span class="gradient-text">complète</span> pour tous vos besoins
+        </h2>
+        <p class="text-lg text-neutral-400">Du particulier à la grande entreprise, nous couvrons tous les secteurs avec excellence.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="card-hover group bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:border-gold-500 transition">
+            <svg class="w-7 h-7 text-gold-500 group-hover:text-black transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Service Maison</h3>
+          <p class="text-neutral-400 text-sm mb-4">Nounous, ménagères, cuisinières, chauffeurs, gardiens, aides aux personnes âgées...</p>
+          <a href="#" class="text-gold-500 text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            En savoir plus <span>→</span>
+          </a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="card-hover group bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:border-gold-500 transition">
+            <svg class="w-7 h-7 text-gold-500 group-hover:text-black transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Entreprises</h3>
+          <p class="text-neutral-400 text-sm mb-4">Textile, BTP, Hôtellerie, Centres d'appels, Logistique, Industrie et plus encore.</p>
+          <a href="#" class="text-gold-500 text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            En savoir plus <span>→</span>
+          </a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="card-hover group bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:border-gold-500 transition">
+            <svg class="w-7 h-7 text-gold-500 group-hover:text-black transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Intérim</h3>
+          <p class="text-neutral-400 text-sm mb-4">Missions journalières, hebdomadaires, mensuelles. Planning et pointage automatiques.</p>
+          <a href="#" class="text-gold-500 text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            En savoir plus <span>→</span>
+          </a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="card-hover group bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:border-gold-500 transition">
+            <svg class="w-7 h-7 text-gold-500 group-hover:text-black transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Formations</h3>
+          <p class="text-neutral-400 text-sm mb-4">Catalogue certifiant, inscription en ligne, suivi pédagogique et certificats officiels.</p>
+          <a href="#" class="text-gold-500 text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            En savoir plus <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="relative py-24 bg-gradient-to-b from-black to-neutral-950">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-block px-4 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-500 text-sm font-medium mb-4">Comment ça marche</div>
+        <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+          Un processus <span class="gradient-text">simple et rapide</span>
+        </h2>
+        <p class="text-lg text-neutral-400">De l'inscription au placement, nous vous accompagnons à chaque étape.</p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-8 relative">
+        <!-- Line connecting steps -->
+        <div class="hidden md:block absolute top-12 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent"></div>
+
+        <!-- Step 1 -->
+        <div class="relative text-center">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-3xl mx-auto mb-6 shadow-lg shadow-gold-500/30 animate-pulse-gold">1</div>
+          <h3 class="text-xl font-bold mb-3">Inscription</h3>
+          <p class="text-neutral-400 text-sm">Créez votre compte en 2 minutes. Candidat, entreprise ou particulier.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative text-center">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-3xl mx-auto mb-6 shadow-lg shadow-gold-500/30">2</div>
+          <h3 class="text-xl font-bold mb-3">Matching</h3>
+          <p class="text-neutral-400 text-sm">Notre algorithme trouve les profils parfaits selon vos critères.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative text-center">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-3xl mx-auto mb-6 shadow-lg shadow-gold-500/30">3</div>
+          <h3 class="text-xl font-bold mb-3">Entretien</h3>
+          <p class="text-neutral-400 text-sm">Rencontrez les candidats sélectionnés et validez votre choix.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative text-center">
+          <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-3xl mx-auto mb-6 shadow-lg shadow-gold-500/30">4</div>
+          <h3 class="text-xl font-bold mb-3">Placement</h3>
+          <p class="text-neutral-400 text-sm">Contrat signé, paiement sécurisé, suivi garanti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" class="relative py-24">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-block px-4 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-500 text-sm font-medium mb-4">Témoignages</div>
+        <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+          Ce que disent <span class="gradient-text">nos clients</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-neutral-300 mb-6 italic">"Service exceptionnel ! J'ai trouvé une nounou parfaite en moins de 48h. Professionnalisme et réactivité au rendez-vous."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">S</div>
+            <div>
+              <div class="text-white font-semibold">Sarah M.</div>
+              <div class="text-xs text-neutral-500">Particulier — Casablanca</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-neutral-300 mb-6 italic">"Notre usine textile a recruté 40 piqueuses qualifiées en 2 semaines. La plateforme est intuitive et le support excellent."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">Y</div>
+            <div>
+              <div class="text-white font-semibold">Youssef B.</div>
+              <div class="text-xs text-neutral-500">DRH — Industrie Textile</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-neutral-900 to-black border border-white/10 rounded-2xl p-8">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-neutral-300 mb-6 italic">"Grâce à leur formation certifiante, j'ai décroché un poste stable en centre d'appels. Merci pour cette opportunité !"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold">K</div>
+            <div>
+              <div class="text-white font-semibold">Khadija R.</div>
+              <div class="text-xs text-neutral-500">Candidate — Rabat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section id="contact" class="relative py-24">
+    <div class="container mx-auto px-6">
+      <div class="relative bg-gradient-to-br from-neutral-900 via-black to-neutral-900 border border-gold-500/20 rounded-3xl p-12 lg:p-20 overflow-hidden">
+        <!-- Decorative -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+
+        <div class="relative text-center max-w-3xl mx-auto">
+          <h2 class="text-4xl lg:text-6xl font-bold mb-6">
+            Prêt à <span class="gradient-text">transformer</span><br/>votre recrutement ?
+          </h2>
+          <p class="text-xl text-neutral-400 mb-10">Rejoignez les milliers de particuliers et d'entreprises qui nous font déjà confiance.</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="/app.html" class="btn-gold px-10 py-5 rounded-xl text-black font-bold text-lg inline-flex items-center gap-2">
+              Commencer gratuitement
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="tel:+212701830898" class="px-10 py-5 rounded-xl border border-gold-500/50 text-white hover:bg-gold-500/10 transition font-bold text-lg inline-flex items-center gap-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              +212 7 01 83 08 98
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative border-t border-white/5 py-16">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-black font-bold text-xl">S</div>
+            <div>
+              <div class="text-white font-bold">Service Maison</div>
+              <div class="text-gold-500 text-xs">PROFESSIONNEL</div>
+            </div>
+          </div>
+          <p class="text-neutral-400 text-sm">Votre partenaire de confiance pour le recrutement au Maroc.</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Services</h4>
+          <ul class="space-y-2 text-sm text-neutral-400">
+            <li><a href="#" class="hover:text-gold-500 transition">Service Maison</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Entreprises</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Intérim</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Formations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Entreprise</h4>
+          <ul class="space-y-2 text-sm text-neutral-400">
+            <li><a href="#" class="hover:text-gold-500 transition">À propos</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Carrières</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Blog</a></li>
+            <li><a href="#" class="hover:text-gold-500 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Contact</h4>
+          <ul class="space-y-2 text-sm text-neutral-400">
+            <li>📍 Casablanca, Maroc</li>
+<li><a href="https://wa.me/212701830898" target="_blank"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" style="display:inline;width:18px;height:18px;vertical-align:middle"> +212 7 01 83 08 98</a></li>
+         <li>✉️ contact@servicemaisonpro.ma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-neutral-500">© 2026 Service Maison Professionnel. Tous droits réservés.</p>
+        <div class="flex gap-6 text-sm text-neutral-500">
+          <a href="#" class="hover:text-gold-500 transition">Mentions légales</a>
+          <a href="#" class="hover:text-gold-500 transition">Confidentialité</a>
+          <a href="#" class="hover:text-gold-500 transition">CGU</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+<div id="smp" style="position:fixed;right:16px;bottom:90px;z-index:9999;font-family:sans-serif;text-align:right">
+    <div id="smp-box" style="display:none;width:270px;background:#fff;color:#222;border-radius:12px;box-shadow:0 4px 20px #0004;padding:12px;margin-bottom:8px;text-align:left">
+        <p id="smp-txt" style="margin:0 0 8px">Bonjour ! Que cherchez-vous ?</p>
+            <div id="smp-btns"></div>
+                <a id="smp-wa" target="_blank" style="display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:8px;margin-top:8px">Continuer sur WhatsApp</a>
+                  </div>
+                    <button id="smp-open" style="background:#111;color:#fff;border:0;border-radius:30px;padding:12px 18px">💬 Aide</button>
+                    </div>
+                    <script>
+                    (function () {
+                      var q = [
+                          ["Commission employeur", "La commission pour les employeurs est de 500 dh."],
+                              ["Femme de ménage", "Indiquez-nous votre quartier et vos horaires sur WhatsApp."],
+                                  ["Nounou", "Indiquez-nous l'âge des enfants et vos horaires sur WhatsApp."],
+                                      ["Cuisinière", "Indiquez-nous le lieu et vos horaires sur WhatsApp."],
+                                          ["Je cherche un travail", "Contactez-nous sur WhatsApp avec votre nom, votre ville et votre métier."]
+                                            ];
+                                              var el = function (id) { return document.getElementById(id); };
+                                                var link = document.querySelector('a[href*="wa.me/"]');
+                                                  var base = link ? link.href.split("?")[0] : "";
+                                                    function wa(sujet) {
+                                                        el("smp-wa").href = base + "?text=" + encodeURIComponent("Bonjour, ma demande : " + sujet);
+                                                          }
+                                                            wa("renseignements");
+                                                              q.forEach(function (item) {
+                                                                  var b = document.createElement("button");
+                                                                      b.textContent = item[0];
+                                                                          b.style.cssText = "display:block;width:100%;margin:4px 0;padding:8px;border:1px solid #ccc;border-radius:8px;background:#f7f7f7;color:#222";
+                                                                              b.onclick = function () { el("smp-txt").textContent = item[1]; wa(item[0]); };
+                                                                                  el("smp-btns").appendChild(b);
+                                                                                    });
+                                                                                      el("smp-open").onclick = function () {
+                                                                                          var s = el("smp-box").style;
+                                                                                              s.display = s.display === "none" ? "block" : "none";
+                                                                                                };
+                                                                                                })();
+                                                                                                </script>
+                <script>
+                  document.getElementById("smp-wa").onclick = function () {
+                  this.href = "https://wa.me/212701830898?text=Bonjour";
+                };
+                </script>
+</body>
+</html>
