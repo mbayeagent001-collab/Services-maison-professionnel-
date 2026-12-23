@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS candidats(id INTEGER PRIMARY KEY,user_id INTEGER,nom 
 CREATE TABLE IF NOT EXISTS offres(id INTEGER PRIMARY KEY,user_id INTEGER,entreprise TEXT,secteur TEXT,poste TEXT,ville TEXT,salaire INTEGER);
 CREATE TABLE IF NOT EXISTS commandes(id INTEGER PRIMARY KEY,user_id INTEGER,service TEXT,ville TEXT,date TEXT,montant INTEGER,statut INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS missions(id INTEGER PRIMARY KEY,candidat_id INTEGER,type TEXT,debut TEXT,jours INTEGER DEFAULT 0);`);
+try{db.exec("ALTER TABLE users ADD COLUMN valide INTEGER DEFAULT 0")}catch(e){if(!/duplicate column/.test(e.message))throw e}
+try{db.exec("ALTER TABLE candidats ADD COLUMN tel TEXT")}catch(e){if(!/duplicate column/.test(e.message))throw e}
 const AE=String(ADMIN_EMAIL||"").trim().toLowerCase(),AP=String(ADMIN_PASSWORD||"").trim();
 if(AE&&AP){const h=bcrypt.hashSync(AP,10),u=db.prepare("SELECT id FROM users WHERE email=?").get(AE);
  if(u)db.prepare("UPDATE users SET hash=?,role='admin' WHERE id=?").run(h,u.id);
@@ -27,11 +29,16 @@ app.post("/api/register",(q,r)=>{const e=S(q.body.email).toLowerCase(),p=String(
 app.post("/api/login",(q,r)=>{const u=db.prepare("SELECT * FROM users WHERE email=?").get(S(q.body.email).toLowerCase());
  if(!u||!bcrypt.compareSync(String(q.body.password||""),u.hash))return r.status(401).json({error:"Email ou mot de passe incorrect"});r.json({token:tok(u),role:u.role,nom:u.nom})});
 app.get("/api/me",auth(),(q,r)=>r.json(q.u));
-app.get("/api/candidats",auth("entreprise"),(q,r)=>{const f=[],a=[];for(const k of["metier","ville","dispo"])if(q.query[k]){f.push(k+"=?");a.push(S(q.query[k]))}
+app.get("/api/candidats",auth("entreprise"),(q,r)=>{
+ if(q.u.role!=="admin"&&!db.prepare("SELECT id FROM users WHERE id=? AND valide=1").get(q.u.id))return r.status(403).json({error:"Votre entreprise doit être validée par l’agence pour voir les candidats."});const f=[],a=[];for(const k of["metier","ville","dispo"])if(q.query[k]){f.push(k+"=?");a.push(S(q.query[k]))}
  if(q.query.q){f.push("nom LIKE ?");a.push("%"+S(q.query.q)+"%")}
- r.json(db.prepare("SELECT * FROM candidats"+(f.length?" WHERE "+f.join(" AND "):"")+" ORDER BY id DESC LIMIT 500").all(...a))});
+ const L=db.prepare("SELECT * FROM candidats"+(f.length?" WHERE "+f.join(" AND "):"")+" ORDER BY id DESC LIMIT 500").all(...a);
+ if(q.u.role!=="admin")L.forEach(c=>delete c.tel);r.json(L)});
 app.post("/api/candidats",auth("candidat"),(q,r)=>{const b=q.body;
- const i=db.prepare("INSERT INTO candidats(user_id,nom,metier,ville,exp,dispo,salaire) VALUES(?,?,?,?,?,?,?)").run(q.u.id,S(b.nom)||q.u.nom,S(b.metier),S(b.ville),N(b.exp),S(b.dispo),N(b.salaire));r.json({id:i.lastInsertRowid})});
+ const i=db.prepare("INSERT INTO candidats(user_id,nom,metier,ville,exp,dispo,salaire,tel) VALUES(?,?,?,?,?,?,?,?)").run(q.u.id,S(b.nom)||q.u.nom,S(b.metier),S(b.ville),N(b.exp),S(b.dispo),N(b.salaire),S(b.tel,30));r.json({id:i.lastInsertRowid})});
+app.delete("/api/candidats/:id",auth("admin"),(q,r)=>{db.prepare("DELETE FROM candidats WHERE id=?").run(N(q.params.id));r.json({ok:1})});
+app.get("/api/entreprises",auth("admin"),(q,r)=>r.json(db.prepare("SELECT id,nom,email,valide FROM users WHERE role='entreprise' ORDER BY id DESC").all()));
+app.patch("/api/entreprises/:id",auth("admin"),(q,r)=>{db.prepare("UPDATE users SET valide=? WHERE id=? AND role='entreprise'").run(q.body.valide?1:0,N(q.params.id));r.json({ok:1})});
 app.get("/api/offres",auth(),(q,r)=>r.json(db.prepare("SELECT * FROM offres ORDER BY id DESC LIMIT 500").all()));
 app.post("/api/offres",auth("entreprise"),(q,r)=>{const b=q.body;
  const i=db.prepare("INSERT INTO offres(user_id,entreprise,secteur,poste,ville,salaire) VALUES(?,?,?,?,?,?)").run(q.u.id,S(b.entreprise)||q.u.nom,S(b.secteur),S(b.poste),S(b.ville),N(b.salaire));r.json({id:i.lastInsertRowid})});
